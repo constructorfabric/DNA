@@ -51,7 +51,8 @@ Notes:
   - Server applies `$filter` and `$orderby`, returns page, and encodes `s` (effective `$orderby`) and `o` (direction of the primary key) into the cursor along with a normalized filter hash `f` derived from `$filter`.
 - Subsequent requests (with `cursor`):
   - `cursor` fully defines ordering (`s`, `o`) and filters (`f`).
-  - Server ignores any provided `$orderby` when a `cursor` is present. If provided and it differs from the cursor, return 400 with `code: "ORDER_MISMATCH"`.
+  - When a `cursor` is present, `$orderby` MUST be omitted; if both are provided, return 400 with `code: "ORDER_WITH_CURSOR"` (whether or not they agree).
+  - Handlers that re-derive the sort order server-side instead of reading it from `s` MUST verify that the derived order equals the cursor's `s`; otherwise return 400 with `code: "ORDER_MISMATCH"`.
   - Changing filters between pages is not allowed; if detected (via `f`), return 400 with `code: "FILTER_MISMATCH"`.
 
 ## Response

@@ -254,7 +254,7 @@ For complete batch and bulk operations specification including error formats, at
 ```bash
 curl -sS \
   -H "Authorization: Bearer $TOKEN" \
-  "https://api.example.com/v1/tickets?limit=25&cursor=...&\$filter=status in ('open','in_progress')&\$orderby=priority desc,created_at asc&\$select=id,title,priority,status,created_at"
+  "https://api.example.com/v1/tickets?limit=25&\$filter=status in ('open','in_progress')&\$orderby=priority desc,created_at asc&\$select=id,title,priority,status,created_at"
 ```
 
 ```json

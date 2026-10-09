@@ -19,6 +19,13 @@ These are opinionated, concise, and LLM-friendly guidelines designed to create c
 - Core API rules (any stack): see [API.md](./REST/API.md)
 - Backend (Rust) specifics (optional): see [RUST.md](./languages/RUST.md)
 - Frontend (React) usage patterns (optional): see [REACT.md](./languages/REACT.md)
+- Cursor-based pagination contract: see [QUERYING.md](./REST/QUERYING.md)
+- HTTP status and application error codes: see [STATUS_CODES.md](./REST/STATUS_CODES.md)
+- Batch and bulk operation endpoints: see [BATCH.md](./REST/BATCH.md)
+- API versioning and deprecation practices: see [VERSIONING.md](./REST/VERSIONING.md)
+- Public library interface design (SDKs, packages, modules): see [PLID.md](./public-interface/PLID.md)
+- PlantUML diagram style conventions: see [PlantUML.md](./diagrams/PlantUML.md)
+- Contribution workflow and DCO sign-off: see [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## Key Decisions & Defaults
 - **JSON**: snake_case; lists use `{ items, page_info }`, single objects unwrapped; omit absent fields (avoid nulls)
@@ -206,7 +213,7 @@ jobs:
 
 ## References
 - Problem Details (RFC 9457): https://www.rfc-editor.org/rfc/rfc9457
-- RateLimit Fields (RFC 9239): https://www.rfc-editor.org/rfc/rfc9239
+- RateLimit header fields (IETF draft, rev 11 — field syntax has changed across revisions; re-verify before implementing): https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/
 - W3C Trace Context: https://www.w3.org/TR/trace-context/
 - JSON Merge Patch (RFC 7396): https://www.rfc-editor.org/rfc/rfc7396
 - Sunset Header (RFC 8594): https://www.rfc-editor.org/rfc/rfc8594

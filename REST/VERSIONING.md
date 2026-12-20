@@ -27,10 +27,13 @@ https://api.example.com/v2/users
 
 ### Version Lifecycle
 
-1. **Development**: `v1-alpha`, `v1-beta` (internal/staging only)
-2. **Stable**: `v1` (production ready)
-3. **Deprecated**: `v1` (sunset period)
-4. **Retired**: `v1` (no longer available)
+The path carries the major only (`v1`, never `v1-alpha` or `v1beta1`). Each operation carries its maturity as metadata (`x-stability-level` in OpenAPI), following the visibility-based strategy of Google AIP-185:
+
+1. **Alpha**: no guarantees; compiled in only on request (internal/staging only)
+2. **Beta**: pre-built, opt-in by deployment config; never changes in place; likely replaced by Stable in the next major
+3. **Stable**: production ready; never breaks in place
+4. **Deprecated**: still served, with deprecation headers, for as long as the product's support policy promises
+5. **Retired**: no longer available
 
 ## Compatibility Rules
 
@@ -114,29 +117,33 @@ Clients **MUST** be designed to:
 When deprecating APIs, include these headers:
 
 ```http
-Deprecation: true
+Deprecation: @1751241600
 Sunset: Sat, 31 Dec 2025 23:59:59 GMT
 Link: <https://docs.api.example.com/migration/v1-to-v2>; rel="deprecation"
 ```
 
+`Deprecation` is the date the API was deprecated, as a Unix timestamp ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)). Send `Sunset` ([RFC 8594](https://tools.ietf.org/html/rfc8594)) only when a removal date has been announced.
+
 ### Deprecation Timeline
 
-1. **Announcement** (e.g. T-12 months):
+The product's support policy sets the dates; this guideline sets no fixed durations.
+
+1. **Announcement**:
    - Publish deprecation notice
    - Update documentation
    - Add deprecation headers
 
-2. **Warning Period** (e.g. T-6 months):
+2. **Warning Period**:
    - Start logging deprecation warnings
    - Notify active API consumers
    - Provide migration guides
 
-3. **Sunset Period** (e.g. T-3 months):
+3. **Sunset Period**:
    - Increase warning frequency
    - Consider rate limiting deprecated endpoints
    - Direct support for migration
 
-4. **Retirement** (T-0):
+4. **Retirement**:
    - Remove deprecated version
    - Return 410 Gone for deprecated endpoints
 
